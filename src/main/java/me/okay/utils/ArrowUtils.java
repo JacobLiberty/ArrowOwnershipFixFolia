@@ -8,16 +8,23 @@ import org.bukkit.World;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 
 public class ArrowUtils {
-    public static void setAllArrowOwners(NamespacedKey arrowOwnerKey) {
-        // Go through all arrows and set their owner
-        for (World world : Bukkit.getServer().getWorlds()) {
+    /**
+     * Sets all arrow owners. This method is thread-safe for Folia servers.
+     * @param plugin The plugin instance (required for scheduling)
+     * @param arrowOwnerKey The namespaced key for arrow ownership
+     */
+    public static void setAllArrowOwners(Plugin plugin, NamespacedKey arrowOwnerKey) {
+        // Use scheduler utility to ensure thread-safe execution on Folia
+        SchedulerUtils.runTaskForEachWorld(plugin, world -> {
+            // Process arrows in this world on the appropriate thread
             for (Entity entity : world.getEntitiesByClass(AbstractArrow.class)) {
                 AbstractArrow arrow = (AbstractArrow) entity;
                 setArrowOwner(arrowOwnerKey, arrow);
             }
-        }
+        });
     }
 
     public static void setArrowOwner(NamespacedKey arrowOwnerKey, AbstractArrow arrow) {

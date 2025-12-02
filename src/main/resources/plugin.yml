@@ -1,6 +1,7 @@
 main: me.okay.ArrowOwnershipFix
 name: ArrowOwnershipFix
-description: This plugin undoes a change made in 1.21.6 that removes an arrow's owner when they log out. Useful for some technical builds that involve wireless redstone.
+description: This plugin undoes a change made in 1.21.6 that removes an arrow's owner when they log out. Useful for some technical builds that involve wireless redstone. Compatible with Spigot, Paper, and Folia servers.
 version: '1.0'
 author: okay1204
-api-version: 1.21.6
+api-version: 1.21.8
+folia-supported: true

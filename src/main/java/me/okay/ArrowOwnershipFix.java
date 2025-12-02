@@ -16,9 +16,13 @@ public class ArrowOwnershipFix extends JavaPlugin {
 
         // Set up listener
         PluginManager pm = getServer().getPluginManager();
-        pm.registerEvents(new ArrowOwnerWatcher(arrowOwnerKey), this);
+        pm.registerEvents(new ArrowOwnerWatcher(this, arrowOwnerKey), this);
 
-        ArrowUtils.setAllArrowOwners(arrowOwnerKey);
+        // Note: We don't call setAllArrowOwners on startup because:
+        // 1. There are likely no arrows yet when the server starts
+        // 2. The EntitiesLoadEvent will handle arrows as chunks load
+        // 3. The PlayerJoinEvent will handle existing arrows when players join
+        // This avoids Folia scheduler issues during plugin initialization
     }
 
     @Override

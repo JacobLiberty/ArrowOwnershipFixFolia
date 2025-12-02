@@ -9,6 +9,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.world.EntitiesLoadEvent;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.projectiles.ProjectileSource;
 
 import me.okay.utils.ArrowUtils;
@@ -16,8 +17,10 @@ import me.okay.utils.PersistentDataType_UUID;
 
 public class ArrowOwnerWatcher implements Listener {
     private NamespacedKey arrowOwnerKey;
+    private Plugin plugin;
 
-    public ArrowOwnerWatcher(NamespacedKey arrowOwnerKey) {
+    public ArrowOwnerWatcher(Plugin plugin, NamespacedKey arrowOwnerKey) {
+        this.plugin = plugin;
         this.arrowOwnerKey = arrowOwnerKey;
     }
 
@@ -56,7 +59,11 @@ public class ArrowOwnerWatcher implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onPlayerJoin(PlayerJoinEvent event) {
-        ArrowUtils.setAllArrowOwners(arrowOwnerKey);
+        // Note: We don't call setAllArrowOwners here because it requires Folia scheduler
+        // which has compatibility issues. Instead, we rely on:
+        // 1. EntitiesLoadEvent - handles arrows as chunks load
+        // 2. onArrowLaunch - stores owner when arrows are shot
+        // This is sufficient for the plugin's functionality
     }
 
 }

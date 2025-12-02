@@ -1,5 +1,7 @@
 # ArrowOwnershipFix
 
+This is a patch to the original ArrowOwnerShipFix that allows it to work correctly on folia servers using the folia scheduler
+
 A Minecraft plugin that fixes arrow ownership issues introduced in Minecraft 1.21.6, specifically designed for technical builds and wireless redstone systems.
 
 ## What it does
