@@ -1,6 +1,5 @@
 # Maven build artifacts
 target/
-*.jar
 *.war
 *.ear
 
