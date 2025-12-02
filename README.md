@@ -22,7 +22,7 @@ In Minecraft 1.21.6, Mojang changed the behavior of arrows so that when a player
 
 ## Installation
 
-1. **Download** the latest `ArrowOwnershipFix.jar` from the releases
+1. **Download** the `ArrowOwnershipFix.jar` file
 2. **Place** the JAR file in your server's `plugins/` folder
 3. **Restart** your server
 4. **Done!** The plugin will automatically start working
